@@ -22,6 +22,13 @@ data class Coords2D(var x: Int, var y: Int): Comparable<Coords2D> {
     fun coerceIn(range: IntRange): Coords2D =
         Coords2D(x.coerceIn(range), y.coerceIn(range))
 
+    fun iterate(): Sequence<Coords2D> =
+        (0..<y).asSequence().flatMap { otherY ->
+            (0..<x).asSequence().map { otherX ->
+                Coords2D(otherX, otherY)
+            }
+        }
+
     operator fun contains(other: Coords2D): Boolean =
         other.x in 0..<x && other.y in 0..<y
 
@@ -54,16 +61,6 @@ data class Coords2D(var x: Int, var y: Int): Comparable<Coords2D> {
 
         val directionsDiagonal = directions
             .filter { (x, y) -> x != 0 && y != 0 }
-
-        fun iterate(size: Coords2D): Sequence<Coords2D> =
-            (0..<size.y).asSequence().flatMap { y ->
-                (0..<size.x).asSequence().map { x ->
-                    Coords2D(x, y)
-                }
-            }
-
-        fun iterateOnField(field: List<String>) : Sequence<Coords2D> =
-            iterate(Coords2D(field.first().length, field.size))
 
         fun getLowerBound(coords: Iterable<Coords2D>): Coords2D =
             coords.reduce { (ax, ay), (bx, by) ->
