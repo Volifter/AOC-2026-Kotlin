@@ -30,20 +30,20 @@ fun List<Long>.lcm() = this.toSet().reduce { a, b ->
     maxOf(a, b) / listOf(a, b).gcd() * minOf(a, b)
 }
 
-/*
+/**
  * Makes a sequence progressing, i.e. forces its iterator to advance after each
  * read
  */
 fun <T> Sequence<T>.asProgressing(): Sequence<T> =
     iterator().let { Sequence { it } }
 
-/*
+/**
  * Returns a new list without the element at the given index
  */
 fun <T> List<T>.withoutIndex(index: Int): List<T> =
     filterIndexed { i, _ -> i != index }
 
-/*
+/**
  * Returns an intersection of two `IntRange`s
  */
 fun IntRange.intersectWith(other: IntRange): IntRange {
@@ -84,3 +84,44 @@ fun rotateLinesCCW(lines: List<String>): List<String> =
             lines[i][j].toString()
         }
     }
+
+/**
+ * Generate an odometer: a sequence of lists of a given size where
+ * each value starts at `0` and increments up to `maxValue`, right to left
+ */
+fun generateOdometer(size: Int, maxValue: Int): Sequence<List<Int>> {
+    require(size >= 0) { "size cannot be negative" }
+    require(maxValue >= 0) { "maxValue cannot be negative" }
+
+    return sequence {
+        val values = MutableList(size) { 0 }
+        var i = 0
+
+        while (i >= 0) {
+            yield(values.toList())
+
+            i = size - 1
+            while (i >= 0 && values[i]++ == maxValue)
+                values[i--] = 0
+        }
+    }
+}
+
+/**
+ * Generate the Cartesian product of a given size from a list of options, i.e.
+ * all possible lists of a given size where every option is used `0` to `size`
+ * times
+ */
+fun <T> generateProduct(options: List<T>, size: Int): Sequence<List<T>> {
+    require(size >= 0) { "size cannot be negative" }
+
+    if (size == 0)
+        return sequenceOf(listOf())
+
+    if (options.isEmpty())
+        return sequenceOf()
+
+    return generateOdometer(size, options.size - 1).map { indices ->
+        indices.map { options[it] }
+    }
+}
