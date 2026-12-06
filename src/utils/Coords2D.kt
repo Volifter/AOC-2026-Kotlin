@@ -13,6 +13,17 @@ data class Coords2D(var x: Int, var y: Int): Comparable<Coords2D> {
     val neighbors get() =
         directions.asSequence().map { direction -> this + direction }
 
+    val octantSymmetries get() = listOf(
+        Coords2D(x, y),
+        Coords2D(-x, y),
+        Coords2D(x, -y),
+        Coords2D(-x, -y),
+        Coords2D(y, x),
+        Coords2D(-y, x),
+        Coords2D(y, -x),
+        Coords2D(-y, -x)
+    )
+
     fun wrapIn(size: Coords2D): Coords2D =
         Coords2D(
             Math.floorMod(x, size.x),
