@@ -29,6 +29,13 @@ data class Field<T>(val data: List<List<T>>) {
                 callback(lines[y][x])
             }
 
+        fun <T> fromLines(
+            lines: List<String>,
+            callback: (Char, Coords2D) -> T
+        ) = buildField(Coords2D(lines.first().length, lines.size)) { (x, y) ->
+            callback(lines[y][x], Coords2D(x, y))
+        }
+
         fun <T> fromMap(values: Map<Coords2D, T>) =
             buildField(
                 Coords2D.getUpperBound(values.keys) + Coords2D(1, 1)
