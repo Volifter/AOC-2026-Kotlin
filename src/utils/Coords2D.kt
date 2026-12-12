@@ -49,6 +49,8 @@ data class Coords2D(var x: Int, var y: Int): Comparable<Coords2D> {
     operator fun minus(other: Coords2D): Coords2D =
         Coords2D(x - other.x, y - other.y)
 
+    operator fun unaryMinus(): Coords2D = this * -1
+
     operator fun times(ratio: Int): Coords2D =
         Coords2D(x * ratio, y * ratio)
 
